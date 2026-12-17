@@ -1,0 +1,14 @@
+input:
+  generate:
+    interval: 10s
+    mapping: |
+      root.event = "order_created"
+      root.amount = 42.50
+pipeline:
+  processors:
+    - label: enrich_event
+      mapping: |
+        root = this
+        root.currency = "USD"
+output:
+  stdout: {}
